@@ -8,7 +8,7 @@ No version change and no new package. The two clients run the same code as 0.4.0
 - The guards now refuse an order when the answer is missing, unknown, not live, undated or more than 10 minutes old, when there is no liquidation estimate, and when it is under your limit.
 - The bot now uses your own stop, target and least distance (`STOP_PCT`, `TARGET_PCT`, `MIN_DISTANCE_PCT`), stays out on missing or unknown answers, and calls the exchange stub only for positions opened on live data that is at most `MAX_AGE_SEC` old.
 - READMEs, docstrings, adapters and samples state what the API sends: `verdict` is `wall_in_band`, `no_wall_in_band` or `thin_data`, and `confidence` is null while verdicts are unscored. This replaces the lines under 0.2.0 and 0.3.0 that say `confidence` is never null and that v1 only adds fields.
-- Live data needs a Bot API key, a free key with prepaid credits, or an x402 payment with `live=1`. A Pro plan does not add API access.
+- Live data needs a Bot API key, a free key with prepaid credits, or an x402 payment with `live=1`. An MCP client cannot connect with a free key, with or without credits. A Pro plan does not add API access.
 - TypeScript types: `Verdict` has the values above, `confidence` can be null, and `ConfidenceBasis` is new.
 - Samples take the entry from the current answer instead of a typed price.
 

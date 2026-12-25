@@ -36,10 +36,10 @@ print(feed.cursor)                    # last successfully handled event, kept in
 
 The feed defines four event names: `wall_touched`, `wall_broken`, `cascade_live`
 and `oi_shock`. Nearly every event so far is an `oi_shock`: from 3 November to
-25 December 2026 the feed recorded 3,182 of them, one `wall_touched`, and no
-`wall_broken` or `cascade_live`. Call `close()` to stop reading or reconnecting.
-Python callbacks are synchronous; an awaitable result is rejected before
-acknowledgement.
+25 December 2026 the feed recorded more than 3,100 of them, one `wall_touched`,
+and no `wall_broken` or `cascade_live`. Call `close()` to stop reading or
+reconnecting. Python callbacks are synchronous; an awaitable result is rejected
+before acknowledgement.
 
 Use `after=saved_cursor` to resume. A failed callback stops the subscription and
 keeps the previous cursor. Save your application cursor after successful
@@ -107,12 +107,15 @@ Live data, and what it costs:
 
 - A Bot API key: every covered coin in real time, up to 120 calls a minute, five streams. $49 a
   month or $470 a year at https://hunterkiller.io/pricing, which also names the number of calls a
-  month. Then create the key, signed in, at https://hunterkiller.io/dashboard?tab=settings. The
-  plan renews until you cancel. There is no free trial. All sales are final, except where required
-  by law or your purchase terms.
-- A free key with prepaid credits: packs from $10 for 600 live reads, bought with
-  `POST https://hunterkiller.io/api/agents/credits/checkout`. While the balance is above zero,
-  every Desk Read with that key is live and spends one credit.
+  month. Then create the key, signed in, on your
+  [API keys page](https://hunterkiller.io/dashboard?mode=full&tab=settings&settings_section=api-access&key=new).
+  A free key you already have stays a free key, so use the new one. The plan renews until you
+  cancel. There is no free trial. All sales are final, except where required by law or your
+  purchase terms.
+- A free key with prepaid credits: packs from $10 for 600 live reads. Send `{"pack_id": "p10"}`
+  with that key to `POST https://hunterkiller.io/api/agents/credits/checkout`; the answer has a
+  card checkout link. While the balance is above zero, every Desk Read with that key is live and
+  spends one credit. An MCP client cannot connect with a free key, with or without credits.
 - x402 without a key: $0.02 per Desk Read in USDC on Base. This client cannot pay; send
   `GET https://hunterkiller.io/api/v1/desk_read?symbol=BTCUSDT&live=1` with an x402 client.
 

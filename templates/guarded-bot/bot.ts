@@ -6,8 +6,8 @@
 //   Free key: the same data, up to 60 calls a minute. Sign in at https://hunterkiller.io/signup, then
 //   call POST https://hunterkiller.io/api/keys/free from that signed-in session.
 //   Live data: a Bot API key (https://hunterkiller.io/pricing), or prepaid credits on the free key
-//   (POST https://hunterkiller.io/api/agents/credits/checkout; every call spends one credit). The third
-//   way, x402 per call without a key, is not built into this bot.
+//   (send {"pack_id": "p10"} with that key to POST https://hunterkiller.io/api/agents/credits/checkout;
+//   every call spends one credit). The third way, x402 per call without a key, is not built into this bot.
 //   A Pro plan does not add API access: the API key on a Pro account is a free key.
 // The API sends no trade signal, no stop and no target. The rule in gate() and every default below are
 // examples to change, not advice. A missing field or a word the bot does not know keeps it out.
