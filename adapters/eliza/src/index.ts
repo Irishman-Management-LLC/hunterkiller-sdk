@@ -6,6 +6,8 @@ type Message = { content?: { text?: string } };
 type Callback = (r: { text: string }) => unknown;
 
 const SYMBOL = /\b([A-Z]{2,10})(USDT)?\b/;
+// A price in full: 49279, 49,279.5 or $0.41. Not the 20 of "at 20x", and not the 97 of "97k" or of "97,5".
+const ENTRY = /\b(?:entry|at|from)\s*\$?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d*\.?\d+)(?![\d.,]*\d|\s?[xk]\b)/i;
 
 export const deskReadAction = {
   name: "DESK_READ",
@@ -16,7 +18,7 @@ export const deskReadAction = {
     const t = m.content?.text ?? "";
     const sym = (t.match(SYMBOL)?.[1] ?? "BTC").replace(/USDT$/, "") + "USDT";
     const side = /short/i.test(t) ? "short" : /long/i.test(t) ? "long" : undefined;
-    const entry = Number(t.match(/(?:entry|at|from)\s*\$?([\d.]+)/i)?.[1]) || undefined;
+    const entry = Number(t.match(ENTRY)?.[1].replace(/,/g, "")) || undefined;
     const leverage = Number(t.match(/(\d+)\s*x/i)?.[1]) || undefined;
     const r = await deskRead(sym, { side, entry, leverage }, { key: rt.getSetting?.("HK_API_KEY") });
     const text = `Desk Read ${sym}${r.verdict ? " (" + r.verdict + ")" : ""}: ${r.text}`;

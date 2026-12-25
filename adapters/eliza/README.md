@@ -1,6 +1,6 @@
 # @hunterkiller/plugin-eliza
 
-ElizaOS plugin with one Action, `DESK_READ`. It parses the symbol, side, entry and leverage from the message, calls the [Desk Read](https://hunterkiller.io/for-agents) and replies with `verdict` and the text. `verdict` is `wall_in_band`, `no_wall_in_band` or `thin_data`: it describes the walls and recommends nothing.
+ElizaOS plugin with one Action, `DESK_READ`. It parses the symbol, side, entry and leverage from the message (write the entry in full, `97250` or `97,250`: `97k` is not read), calls the [Desk Read](https://hunterkiller.io/for-agents) and replies with `verdict` and the text. `verdict` is `wall_in_band`, `no_wall_in_band` or `thin_data`: it describes the walls and recommends nothing.
 
 The plugin is not on npm. Build it in this folder (esbuild writes `dist/`):
 ```
