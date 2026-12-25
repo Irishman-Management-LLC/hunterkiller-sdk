@@ -8,8 +8,9 @@ from hunterkiller import desk_read
 @function_tool
 def hk_desk_read(symbol: str, side: Optional[str] = None, entry: Optional[float] = None,
                  leverage: Optional[float] = None) -> str:
-    """Call before placing a leveraged perp order. Returns where liquidation money is stacked,
-    where your position gets taken out, and a verdict (proceed, reduce, skip).
+    """Descriptive liquidation walls, cascade path, crowd and position distance for one perp
+    pair. Call it before a leveraged order; send side, entry and leverage for your estimated
+    liquidation. Free data is 2 hours behind. Not advice.
     Args:
         symbol: Perp pair, e.g. BTCUSDT.
         side: long or short.
@@ -23,4 +24,4 @@ def hk_desk_read(symbol: str, side: Optional[str] = None, entry: Optional[float]
 agent = Agent(name="Trader", instructions="Run hk_desk_read before any leveraged order.", tools=[hk_desk_read])
 
 if __name__ == "__main__":
-    print(Runner.run_sync(agent, "Is a 20x long on BTCUSDT from 82000 sane?").final_output)
+    print(Runner.run_sync(agent, "What does the Desk Read say about BTCUSDT?").final_output)

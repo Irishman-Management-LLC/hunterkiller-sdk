@@ -1,15 +1,21 @@
 /**
- * @hunterkiller/sdk: TypeScript client for the Hunter Killer Desk Read. No dependencies.
+ * hunterkiller-sdk: TypeScript client for the Hunter Killer Desk Read. No dependencies.
+ * Docs: https://hunterkiller.io/for-agents
  * Needs fetch (Node 18+, browsers, Deno, Bun). Descriptive data, not a forecast.
  */
 export const BASE_URL = "https://hunterkiller.io";
 
-export type Verdict = "proceed" | "reduce" | "skip";
+/** Describes the walls, recommends nothing: whether the nearest wall sits under 1% from price. */
+export type Verdict = "wall_in_band" | "no_wall_in_band" | "thin_data";
 
-/** One side's verdict. confidence is a float 0 to 1 (floor 0.2 with "thin_data" in reasons). */
+/** "unscored" while verdicts are unscored; "scored" once a scored rate is sent. */
+export type ConfidenceBasis = "unscored" | "scored";
+
+/** One side's read of its losing-side wall. confidence is null while unscored. */
 export interface SideVerdict {
   verdict: Verdict;
-  confidence: number;
+  confidence: number | null;
+  confidence_basis: ConfidenceBasis;
   reasons: string[];
 }
 
@@ -19,9 +25,9 @@ export interface DeskRead {
   as_of: number | null;
   /** The reference price used for the whole read. */
   price: number | null;
-  /** Never null. With no side: the better of verdict_long and verdict_short. */
+  /** Never null. Reads the same wall set as flags.liq_distance_pct and flags.wall_within_1pct. */
   verdict: Verdict;
-  /** Which side verdict is for: your side if you sent one, else the better hypothetical side. */
+  /** Your side if you sent one, else the side the pull favours, then long. */
   verdict_side: "long" | "short";
   /** up, down or flat, from the pull. */
   bias: "up" | "down" | "flat";
@@ -29,10 +35,11 @@ export interface DeskRead {
   verdict_short: SideVerdict;
   /** The opposite side, hypothetical at the current price. null when no side was given. */
   verdict_other: SideVerdict | null;
-  /** Leverage used for the hypothetical sides (bus desk_read_default_leverage, default 10). */
+  /** Leverage used for the hypothetical sides (default 10). */
   assumed_leverage: number;
-  /** Always a float 0 to 1. */
-  confidence: number;
+  /** null while unscored; a scored rate once confidence_basis is "scored". */
+  confidence: number | null;
+  confidence_basis: ConfidenceBasis;
   text: string;
   lines: string[];
   [field: string]: unknown;
@@ -78,7 +85,11 @@ async function get(path: string, params: Record<string, unknown>, o: Options, ac
   return res;
 }
 
-/** The Desk Read for one perp pair. with no position you still get a verdict for both sides; side, entry and leverage add the liquidation view for yours. */
+/**
+ * The Desk Read for one perp pair. side, entry and leverage together add hurt: your estimated
+ * liquidation and its distance from the current price. Without a key: BTC, ETH, SOL, XRP, BNB
+ * and DOGE, 2 hours behind.
+ */
 export async function deskRead(
   symbol: string,
   position: { side?: "long" | "short"; entry?: number; leverage?: number } = {},

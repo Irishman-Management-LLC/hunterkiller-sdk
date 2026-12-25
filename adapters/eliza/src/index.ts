@@ -10,7 +10,7 @@ const SYMBOL = /\b([A-Z]{2,10})(USDT)?\b/;
 export const deskReadAction = {
   name: "DESK_READ",
   similes: ["LIQUIDATION_CHECK", "PRETRADE_CHECK", "CHECK_LIQUIDATION_WALLS"],
-  description: "Hunter Killer Desk Read: where liquidation money is stacked before a leveraged perp order, with a verdict (proceed, reduce, skip).",
+  description: "Hunter Killer Desk Read: descriptive liquidation walls, cascade path, crowd and position distance for one perp pair, before a leveraged order. Free data is 2 hours behind. Not advice.",
   validate: async (_rt: Runtime, m: Message) => /desk read|liquidat|leverag|long|short/i.test(m.content?.text ?? ""),
   handler: async (rt: Runtime, m: Message, _s: unknown, _o: unknown, cb?: Callback) => {
     const t = m.content?.text ?? "";
@@ -24,7 +24,7 @@ export const deskReadAction = {
     return { success: true, text };
   },
   examples: [[
-    { user: "{{user1}}", content: { text: "Desk Read before I go 20x long BTC at 82000" } },
+    { user: "{{user1}}", content: { text: "Desk Read before I go 20x long BTC" } },
     { user: "{{agent}}", content: { text: "Running the Desk Read.", action: "DESK_READ" } },
   ]],
 };

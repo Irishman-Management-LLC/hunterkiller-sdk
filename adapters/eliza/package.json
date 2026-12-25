@@ -10,7 +10,7 @@
     "build": "esbuild src/index.ts --bundle --format=esm --platform=node --outfile=dist/index.js",
     "test": "node smoke_test.mjs"
   },
-  "dependencies": { "hunterkiller-sdk": "^0.1.0" },
+  "dependencies": { "hunterkiller-sdk": "^0.3.0" },
   "devDependencies": { "esbuild": "^0.24.0" },
   "homepage": "https://hunterkiller.io/for-agents"
 }

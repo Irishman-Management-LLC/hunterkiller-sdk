@@ -1,15 +1,20 @@
 """hunterkiller: Python client for the Hunter Killer Desk Read. Standard library only.
+Docs: https://hunterkiller.io/for-agents
 
     import hunterkiller as hk
-    read = hk.desk_read("BTCUSDT", side="long", entry=81000, leverage=20, key="hk_live_...")
-    print(read["verdict"], read["text"])
+    price = hk.desk_read("BTCUSDT")["price"]
+    read = hk.desk_read("BTCUSDT", side="long", entry=price, leverage=20)
+    print(read["text"])
 
     for event in hk.watch("BTCUSDT", threshold_pct=1.5, key="hk_live_..."):
         print(event["reason"], event["text"])
 
-A key is optional for desk_read (keyless calls get the delayed tier) and required for watch.
-Sign in with your email code, Google or X, then call POST /api/keys/free to mint your free key.
-It is shown once, so store it. A second key or live data needs an API plan. The key can also
+A key is optional for desk_read and required for watch. Without a key, and with a free key, the
+data is 2 hours behind and covers BTC, ETH, SOL, XRP, BNB and DOGE. For the free key sign in at
+https://hunterkiller.io/signup, then call POST https://hunterkiller.io/api/keys/free from that
+session. It is shown once, so store it. Live data needs a Bot API key
+(https://hunterkiller.io/pricing) or prepaid credits on the key. A Pro plan does not add API
+access: the API key on a Pro account is a free key and reads the delayed feed. The key can also
 come from the HK_API_KEY environment variable. Descriptive data, not a forecast."""
 from __future__ import annotations
 
@@ -64,10 +69,12 @@ def _get_json(path, params, key, base_url, timeout=15):
 
 
 def desk_read(symbol, side=None, entry=None, leverage=None, key=None, base_url=None):
-    """The Desk Read for one perp pair: pull, hurt, cascade, crowd, plan, verdict, lines, text.
-    verdict, verdict_side, bias and a float confidence always come back; with no position the
-    verdict is the better of verdict_long and verdict_short at the current price. side, entry
-    and leverage together add where your liquidation sits and score your own position."""
+    """The Desk Read for one perp pair: pull, hurt, cascade, crowd, verdict, lines, text.
+    verdict (wall_in_band, no_wall_in_band or thin_data, from the same walls as flags),
+    verdict_side and bias always come back; confidence is None while verdicts are unscored.
+    side, entry and leverage together add hurt: your estimated liquidation and its distance
+    from the current price. hurt is None without a position, or when price is already past
+    that liquidation (see hurt_reason)."""
     return _get_json("/api/v1/desk_read", {"symbol": symbol, "side": side, "entry": entry,
                                         "leverage": leverage, "ref": "hunterkiller-python"},
                      key, base_url)
