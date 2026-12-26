@@ -16,11 +16,12 @@ class DeskReadInput(BaseModel):
 class HunterKillerDeskRead(BaseTool):
     name: str = "desk_read"
     description: str = (
-        "Call before placing a leveraged perp order. Returns where liquidation money is "
-        "stacked, where your position gets taken out, and a verdict (proceed, reduce, skip)."
+        "Descriptive liquidation walls, cascade path, crowd and position distance for one perp "
+        "pair. Call it before a leveraged order; send side, entry and leverage for your estimated "
+        "liquidation. Free data is 2 hours behind. Not advice."
     )
     args_schema: Type[BaseModel] = DeskReadInput
-    api_key: Optional[str] = None  # None uses HK_API_KEY or the free delayed tier
+    api_key: Optional[str] = None  # None uses HK_API_KEY, or the free data without a key
 
     def _run(self, symbol: str, side: Optional[str] = None, entry: Optional[float] = None,
              leverage: Optional[float] = None, **_) -> str:

@@ -16,7 +16,7 @@ export class HunterKillerActionProvider extends ActionProvider {
 
   @CreateAction({
     name: "deskRead",
-    description: "Call before a leveraged perp order. Returns where liquidation money is stacked and a verdict (proceed, reduce, skip).",
+    description: "Descriptive liquidation walls, cascade path, crowd and position distance for one perp pair. Call it before a leveraged order; send side, entry and leverage for your estimated liquidation. Free data is 2 hours behind. Not advice.",
     schema: DeskReadSchema,
   })
   async deskRead(args: z.infer<typeof DeskReadSchema>): Promise<string> {

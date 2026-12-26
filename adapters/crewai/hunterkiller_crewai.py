@@ -16,8 +16,9 @@ class DeskReadInput(BaseModel):
 class DeskReadTool(BaseTool):
     name: str = "Desk Read"
     description: str = (
-        "Call before placing a leveraged perp order. Returns where liquidation money is "
-        "stacked, where your position gets taken out, and a verdict (proceed, reduce, skip)."
+        "Descriptive liquidation walls, cascade path, crowd and position distance for one perp "
+        "pair. Call it before a leveraged order; send side, entry and leverage for your estimated "
+        "liquidation. Free data is 2 hours behind. Not advice."
     )
     args_schema: Type[BaseModel] = DeskReadInput
 

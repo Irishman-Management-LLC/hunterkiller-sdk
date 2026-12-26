@@ -154,7 +154,7 @@ def _envelope(body, symbol, event_id=None, event=None):
 def replay_events(symbol, *, after=None, since=None, until=None, limit=100, key=None, base_url=None):
     """One explicit replay page. Order and next_cursor come from the server.
 
-    The HTTP endpoint is a separately deployed backend capability. A missing
+    The HTTP endpoint is live on hunterkiller.io and needs a key. A missing
     endpoint raises its HTTP error; it is never presented as an empty page.
     """
     symbol, after = _symbol(symbol), _cursor(after)

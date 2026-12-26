@@ -4,7 +4,7 @@
       "type": "function",
       "function": {
         "name": "desk_read",
-        "description": "Call before placing a leveraged perp order. Returns where liquidation money is stacked, where your position would be taken out, how far a cascade runs, who is paying funding, and a machine verdict (proceed, reduce or skip) with stop and target suggestions. Free delayed data without a key. Descriptive, not a forecast.",
+        "description": "Descriptive liquidation walls, cascade path, crowd and position distance. Free data is 2 hours behind. Availability depends on customer access.",
         "parameters": {
           "type": "object",
           "properties": {
